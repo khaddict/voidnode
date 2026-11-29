@@ -56,6 +56,15 @@ groups:
         labels:
           severity: warning
 
+      - alert: VaultSealed
+        annotations:
+          summary: "Vault is sealed"
+          description: "Vault on {{ $labels.instance }} is sealed"
+        expr: up{job="vault"} == 0
+        for: 2m
+        labels:
+          severity: critical
+
       - alert: ICMPUnreachable
         annotations:
           summary: "ICMP unreachable (instance {{ $labels.instance }})"
