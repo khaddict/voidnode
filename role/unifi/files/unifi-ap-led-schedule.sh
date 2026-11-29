@@ -13,7 +13,7 @@ if [ "$HOUR" -lt 9 ]; then
     LED_BODY='{"led_override":"off"}'
     LED_DESC="off"
 else
-    LED_BODY='{"led_override":"on","led_override_color_brightness":100}'
+    LED_BODY='{"led_override":"on","led_override_color":"#ffffff","led_override_color_brightness":100}'
     LED_DESC="on (100%)"
 fi
 
