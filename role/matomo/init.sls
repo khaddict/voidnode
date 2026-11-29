@@ -12,6 +12,29 @@
     - group: www-data
     - makedirs: True
 
+/usr/share/keyrings/caddy-archive-keyring.gpg:
+  file.managed:
+    - source: salt://role/matomo/files/caddy-archive-keyring.gpg
+    - mode: '0644'
+    - user: root
+    - group: root
+
+/etc/apt/sources.list.d/caddy.sources:
+  file.managed:
+    - source: salt://role/matomo/files/caddy.sources
+    - mode: '0644'
+    - user: root
+    - group: root
+    - require:
+      - file: /usr/share/keyrings/caddy-archive-keyring.gpg
+
+caddy_pkg:
+  pkg.latest:
+    - name: caddy
+    - refresh: True
+    - require:
+      - file: /etc/apt/sources.list.d/caddy.sources
+
 /etc/caddy/Caddyfile:
   file.managed:
     - source: salt://role/matomo/files/Caddyfile
@@ -28,6 +51,7 @@ caddy:
   service.running:
     - enable: True
     - require:
+      - pkg: caddy_pkg
       - file: /etc/caddy/Caddyfile
 
 matomo_caddy_reload:
