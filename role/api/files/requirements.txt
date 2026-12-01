@@ -1,7 +1,7 @@
 fastapi==0.164.0
 uvicorn[standard]==0.54.0
 gunicorn==27.0.1
-httpx==0.28.1
+httpx==0.29.0
 pydantic==2.14.3
 python-multipart==0.0.34
 Pillow==13.0.0
