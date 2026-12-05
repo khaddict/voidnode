@@ -1,13 +1,32 @@
 [Unit]
 Description=voidcore
-After=network.target
+After=network.target voidcore-firewall.service
+Requires=voidcore-firewall.service
 
 [Service]
+User=voidcore
+Group=voidcore
 WorkingDirectory=/srv/voidcore/backend
 Environment=PYTHONPATH=/srv/voidcore/backend
+Environment=PYTHONDONTWRITEBYTECODE=1
 EnvironmentFile=-/srv/voidcore/backend/.env
 ExecStart=/srv/voidcore/backend/venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8020 --proxy-headers --forwarded-allow-ips={{ revproxy_ip }}
 UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/voidcore/backend/data
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
 Restart=on-failure
 RestartSec=3
 

@@ -1,0 +1,13 @@
+[Unit]
+Description=voidcore firewall (restrict :8020 to the reverse proxy and loopback)
+After=network-online.target
+Wants=network-online.target
+Before=voidcore.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/voidcore-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -25,8 +25,8 @@ voidcore_repo:
 /srv/voidcore/backend/.env:
   file.managed:
     - mode: '0600'
-    - user: root
-    - group: root
+    - user: voidcore
+    - group: voidcore
     - show_changes: False
     - contents: |
         VOIDCORE_SECRET={{ secret }}
@@ -34,6 +34,7 @@ voidcore_repo:
         VOIDCORE_SECURE_COOKIE=1
     - require:
       - git: voidcore_repo
+      - user: voidcore_user
 
 voidcore_venv:
   cmd.run:
@@ -60,6 +61,50 @@ voidcore_frontend_build:
     - require:
       - pkg: voidcore_pkgs
 
+voidcore_user:
+  user.present:
+    - name: voidcore
+    - system: True
+    - createhome: False
+    - shell: /usr/sbin/nologin
+
+/srv/voidcore/backend/data:
+  file.directory:
+    - user: voidcore
+    - group: voidcore
+    - mode: '0700'
+    - require:
+      - git: voidcore_repo
+      - user: voidcore_user
+
+/usr/local/sbin/voidcore-firewall.sh:
+  file.managed:
+    - source: salt://role/voidcore/files/voidcore-firewall.sh
+    - mode: '0755'
+    - user: root
+    - group: root
+    - template: jinja
+    - context:
+        revproxy_ip: {{ revproxy_ip }}
+        port: 8020
+
+/etc/systemd/system/voidcore-firewall.service:
+  file.managed:
+    - source: salt://role/voidcore/files/voidcore-firewall.service
+    - mode: '0644'
+    - user: root
+    - group: root
+
+voidcore_firewall:
+  service.running:
+    - name: voidcore-firewall
+    - enable: True
+    - require:
+      - module: voidcore_daemon_reload
+    - watch:
+      - file: /usr/local/sbin/voidcore-firewall.sh
+      - file: /etc/systemd/system/voidcore-firewall.service
+
 /etc/systemd/system/voidcore.service:
   file.managed:
     - source: salt://role/voidcore/files/voidcore.service
@@ -75,12 +120,16 @@ voidcore_daemon_reload:
     - name: service.systemctl_reload
     - onchanges:
       - file: /etc/systemd/system/voidcore.service
+      - file: /etc/systemd/system/voidcore-firewall.service
 
 voidcore:
   service.running:
     - enable: True
     - require:
       - module: voidcore_daemon_reload
+      - service: voidcore_firewall
+      - user: voidcore_user
+      - file: /srv/voidcore/backend/data
     - watch:
       - file: /etc/systemd/system/voidcore.service
       - file: /srv/voidcore/backend/.env
