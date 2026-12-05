@@ -192,7 +192,7 @@ ss -tlnp | grep 3001
 Expected output:
 
 ```text
-0.0.0.0:3001
+127.0.0.1:3001
 ```
 
 ---

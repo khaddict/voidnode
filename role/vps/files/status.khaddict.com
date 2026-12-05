@@ -1,5 +1,5 @@
 server {
-    listen 4443 ssl proxy_protocol;
+    listen 127.0.0.1:4443 ssl proxy_protocol;
     server_name status.khaddict.com;
 
     ssl_certificate     /etc/letsencrypt/live/status.khaddict.com/fullchain.pem;
