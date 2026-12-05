@@ -1,3 +1,11 @@
+{% if fqdn == "voidcore.khaddict.lab" -%}
+Host github-oshicards-bot
+    HostName github.com
+    User git
+    IdentityFile /root/.ssh/id_ed25519_oshicards_bot
+    IdentitiesOnly yes
+
+{% endif -%}
 Host *
     User root
     IdentityFile /root/.ssh/id_ed25519
