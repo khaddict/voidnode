@@ -65,7 +65,7 @@ podman_pkg:
 harbor_archive:
   archive.extracted:
     - name: /etc/harbor
-    - source: https://github.com/goharbor/harbor/releases/download/v{{ harbor_version }}/harbor-offline-installer-v{{ harbor_version }}.tgz
+    - source: https://github.com/goharbor/harbor/releases/download/v{{ harbor_version }}/harbor-offline-installer-v{{ harbor_version }}-amd64.tgz
     - user: root
     - group: root
     - enforce_toplevel: False
