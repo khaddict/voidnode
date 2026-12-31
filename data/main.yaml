@@ -507,28 +507,6 @@ pve:
       backup: true
       <<: *vlan_edge
 
-    wol:
-      vmid: 125
-      description: "Wake-on-LAN relay"
-      template: debian-trixie-template
-      tags: "iot,trixie"
-      exporters:
-        blackbox: false
-        node: false
-      ip: 10.50.0.240
-      main_iface: *default_iface
-      ssh: null
-      hardware:
-        ram_mb: 2048
-        cpu:
-          sockets: 1
-          cores: 2
-        disks:
-          - name: scsi0
-            size_gb: 20
-      backup: true
-      <<: *vlan_iot
-
     voidcore:
       vmid: 126
       description: "Personal brain and wealth tracker"
