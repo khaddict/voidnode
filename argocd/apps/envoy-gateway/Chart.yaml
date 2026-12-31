@@ -4,7 +4,7 @@ description: A Helm chart for envoy-gateway
 type: application
 version: 0.1.0
 # renovate: depName=envoyproxy/gateway datasource=docker
-appVersion: "v1.10.0"
+appVersion: "v1.10.1"
 home: https://github.com/envoyproxy/gateway
 sources:
   - https://github.com/khaddict/voidnode/tree/main/argocd/apps/envoy-gateway
@@ -13,5 +13,5 @@ maintainers:
   - name: platform
 dependencies:
   - name: gateway-helm
-    version: 1.10.0
+    version: 1.10.1
     repository: oci://docker.io/envoyproxy

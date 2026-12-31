@@ -4,16 +4,16 @@ harbor: "2.16.0"
 # renovate: depName=aquasecurity/trivy datasource=github-releases
 trivy: "0.77.0"
 # renovate: depName=derailed/k9s datasource=github-releases
-k9s: "0.51.0"
+k9s: "0.60.0"
 # renovate: depName=prometheus/prometheus datasource=github-releases
-prometheus: "3.16.0"
+prometheus: "3.17.0"
 # renovate: depName=prometheus/alertmanager datasource=github-releases
 alertmanager: "0.35.1"
 # renovate: depName=mikefarah/yq datasource=github-releases
-yq: "4.54.3"
+yq: "4.55.1"
 # sha256 of yq_linux_amd64 for the version above; update manually when bumping yq (renovate does not track this)
 yq_sha256: "c5f056448f973ae7d39b5401949648a78f2dc1947d6a8eb65be60d5c504b9385"
 # renovate: depName=siderolabs/talos datasource=github-releases
-talosctl: "1.14.7"
+talosctl: "1.15.0"
 # renovate: depName=cilium/cilium-cli datasource=github-releases
 cilium_cli: "0.20.3"
