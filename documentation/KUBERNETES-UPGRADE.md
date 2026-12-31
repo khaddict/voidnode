@@ -10,6 +10,8 @@ Cluster:
 
 All commands below run from `kcli.khaddict.lab`, which holds `talosconfig` & `kubeconfig`.
 
+When running these through `salt kcli cmd.run` instead of an interactive SSH session, export `HOME=/root` first: `talosctl` reads `talosconfig` from `$HOME/.talos/config`, and a non-login shell leaves `$HOME` unset, which makes every `talosctl` command fail with `$HOME is not defined`.
+
 There are two independent upgrades:
 
 1. The **Talos OS** running on the nodes (`talosctl upgrade`)
@@ -62,13 +64,7 @@ Keep the snapshot somewhere safe until the upgrade has been fully validated.
 
 ### 1. Check current versions
 
-```bash
-talosctl version --client
-talosctl version --nodes 10.40.0.5
-kubectl get nodes -o wide
-```
-
-The `talosctl` client can be newer than the Talos version currently running on the nodes.
+Same commands as the pre-flight check above. The `talosctl` client can be newer than the Talos version currently running on the nodes.
 
 `talosctl` on `kcli` is Salt-managed:
 
@@ -373,14 +369,13 @@ kubectl get pods -A | grep -vE 'Running|Completed'
 
 If only the table header is returned, there are no obvious unhealthy pods.
 
-Check ArgoCD and make sure applications return to:
+Check ArgoCD and make sure applications return to `Synced` / `Healthy`:
 
-```text
-Synced
-Healthy
+```bash
+kubectl get applications -n argocd -o custom-columns=NAME:.metadata.name,SYNC:.status.sync.status,HEALTH:.status.health.status
 ```
 
-Some applications may briefly report `Progressing` while kubelet restarts cause pods to roll.
+Every row should show `Synced` and `Healthy`. Some applications may briefly report `Progressing` while kubelet restarts cause pods to roll.
 
 Finally, run the Talos health check:
 
@@ -401,12 +396,12 @@ Validated on this cluster:
 
 ```text
 Before:
-  Talos:      1.13.6
-  Kubernetes: 1.36.2
+  Talos:      1.14.7
+  Kubernetes: 1.37.3
 
 After:
-  Talos:      1.14.0
-  Kubernetes: 1.37.0
+  Talos:      1.15.0
+  Kubernetes: 1.38.0
 ```
 
 Sequence used:
@@ -414,14 +409,14 @@ Sequence used:
 ```text
 1. Check cluster health
 2. Snapshot etcd
-3. Upgrade kworker01 to Talos 1.14.0
+3. Upgrade kworker01 to Talos 1.15.0
 4. Verify kworker01
-5. Upgrade kworker02 to Talos 1.14.0
+5. Upgrade kworker02 to Talos 1.15.0
 6. Verify kworker02
-7. Upgrade kcontrol to Talos 1.14.0
+7. Upgrade kcontrol to Talos 1.15.0
 8. Verify full Talos cluster health
-9. Run Kubernetes 1.37.0 dry-run
-10. Upgrade Kubernetes 1.36.2 -> 1.37.0
+9. Run Kubernetes 1.38.0 dry-run
+10. Upgrade Kubernetes 1.37.3 -> 1.38.0
 11. Verify nodes and pods
 12. Verify full Talos cluster health
 ```
@@ -429,7 +424,7 @@ Sequence used:
 Final validated state:
 
 ```text
-kcontrol    Talos 1.14.0    Kubernetes 1.37.0    Ready
-kworker01   Talos 1.14.0    Kubernetes 1.37.0    Ready
-kworker02   Talos 1.14.0    Kubernetes 1.37.0    Ready
+kcontrol    Talos 1.15.0    Kubernetes 1.38.0    Ready
+kworker01   Talos 1.15.0    Kubernetes 1.38.0    Ready
+kworker02   Talos 1.15.0    Kubernetes 1.38.0    Ready
 ```
