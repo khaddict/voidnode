@@ -12,5 +12,5 @@ maintainers:
   - name: platform
 dependencies:
   - name: victoria-logs-collector
-    version: 0.3.10
+    version: 0.3.12
     repository: https://victoriametrics.github.io/helm-charts/
